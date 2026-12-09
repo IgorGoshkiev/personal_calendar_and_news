@@ -57,6 +57,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",   # лишние переменные не роняют валидацию
+        enable_decoding=False, # не парсить  значения как JSON
     )
 
 

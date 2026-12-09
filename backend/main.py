@@ -4,11 +4,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
+from backend.database import AsyncSessionLocal
+from backend.db.default_user import ensure_default_user
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # здесь позже: seed фиксированного пользователя
+    async with AsyncSessionLocal() as session:
+        await ensure_default_user(session)
+        await session.commit()
     yield
 
 

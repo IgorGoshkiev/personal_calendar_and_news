@@ -12,4 +12,7 @@
 
 Как зайти в Adminer: http://localhost:8080 → System: PostgreSQL, Server: postgres, Username: calendar, Password: calendar_password, Database: calendar_db
 
+alembic revision --autogenerate -m "initial: users, habits, news_feedback, tarot_draws"
+alembic upgrade head
+
 
