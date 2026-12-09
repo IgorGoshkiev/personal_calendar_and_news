@@ -8,3 +8,8 @@
 ##### Адаптационная логика находится в services/adaptation.py; веса рассчитываются на основе записей like/dislike из NewsInteraction и сохраняются в Preference; 
 ##### Зброс осуществляется через эндпоинт. 
 ##### Модели разделены по доменам для облегчения расширения.
+
+
+Как зайти в Adminer: http://localhost:8080 → System: PostgreSQL, Server: postgres, Username: calendar, Password: calendar_password, Database: calendar_db
+
+
