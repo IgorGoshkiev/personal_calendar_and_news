@@ -7,6 +7,9 @@ from backend.config import settings
 from backend.database import AsyncSessionLocal
 from backend.db.default_user import ensure_default_user
 
+from backend.api import calendar, habits, profile
+
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -23,6 +26,10 @@ app = FastAPI(
     debug=settings.DEBUG,
     lifespan=lifespan,
 )
+
+app.include_router(profile.router)
+app.include_router(calendar.router)
+app.include_router(habits.router)
 
 app.add_middleware(
     CORSMiddleware,

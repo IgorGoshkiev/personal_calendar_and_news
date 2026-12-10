@@ -15,4 +15,5 @@
 alembic revision --autogenerate -m "initial: users, habits, news_feedback, tarot_draws"
 alembic upgrade head
 
-
+Запуск uvicorn backend.main:app --reload --port 8001
+Докумнтация http://localhost:8001/docs 
