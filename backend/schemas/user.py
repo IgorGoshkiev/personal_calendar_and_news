@@ -53,3 +53,16 @@ class UserUpdate(BaseModel):
                 seen.add(i)
                 result.append(i)
         return result
+
+
+class AdaptationState(BaseModel):
+    weights: dict[str, float]
+    defaults: dict[str, float]
+    feedback_count: int
+    last_feedback_at: datetime | None = None
+    history: list[dict] = Field(default_factory=list)
+
+
+class AdaptationResetResult(BaseModel):
+    weights: dict[str, float]
+    message: str = "Веса адаптации сброшены к начальным значениям"
