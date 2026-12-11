@@ -108,7 +108,8 @@ def daily_setting(target: date, sign: str) -> str:
     tone = _stable_pick(f"tone:{target.isoformat()}:{sign}", _SETTING_TONES)
     return f"Установка на {weekday}: {tone} настрой."
 
+_CARD_NAMES = [c["name"] for c in MAJOR_ARCANA]
 
 def daily_tarot_hint(target: date, sign: str) -> str:
     """Аркан дня """
-    return _stable_pick(f"tarot:{target.isoformat()}:{sign}", MAJOR_ARCANA)
+    return _stable_pick(f"tarot:{target.isoformat()}:{sign}", _CARD_NAMES)
