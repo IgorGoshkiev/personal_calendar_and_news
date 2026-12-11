@@ -7,7 +7,7 @@ from backend.config import settings
 from backend.database import AsyncSessionLocal
 from backend.db.default_user import ensure_default_user
 
-from backend.api import calendar, habits, entertainment, profile
+from backend.api import calendar, habits, entertainment, news, profile
 
 
 
@@ -31,6 +31,7 @@ app.include_router(profile.router)
 app.include_router(calendar.router)
 app.include_router(habits.router)
 app.include_router(entertainment.router)
+app.include_router(news.router)
 
 app.add_middleware(
     CORSMiddleware,
