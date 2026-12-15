@@ -4,6 +4,7 @@ import ProfileTile from '@/components/tiles/ProfileTile.vue'
 import CalendarTile from '@/components/tiles/CalendarTile.vue'
 import HabitsTile from '@/components/tiles/HabitsTile.vue'
 import EntertainmentTile from '@/components/tiles/EntertainmentTile.vue'
+import NewsTile from '@/components/tiles/NewsTile.vue'
 </script>
 
 <template>
@@ -14,9 +15,8 @@ import EntertainmentTile from '@/components/tiles/EntertainmentTile.vue'
       <CalendarTile />
       <HabitsTile />
       <EntertainmentTile />
-      <div class="rounded-2xl bg-surface p-5 shadow-sm lg:col-span-2">
-        <h2 class="font-semibold text-slate-800">Новости</h2>
-        <p class="mt-1 text-sm text-slate-500">Заглушка. </p>
+      <div class="lg:col-span-2">
+        <NewsTile />
       </div>
     </TileGrid>
   </div>
