@@ -2,6 +2,7 @@
 import TileGrid from '@/components/layout/TileGrid.vue'
 import ProfileTile from '@/components/tiles/ProfileTile.vue'
 import CalendarTile from '@/components/tiles/CalendarTile.vue'
+import HabitsTile from '@/components/tiles/HabitsTile.vue'
 </script>
 
 <template>
@@ -10,10 +11,7 @@ import CalendarTile from '@/components/tiles/CalendarTile.vue'
     <TileGrid>
       <ProfileTile />
       <CalendarTile />
-      <div class="rounded-2xl bg-surface p-5 shadow-sm">
-        <h2 class="font-semibold text-slate-800">Привычки</h2>
-        <p class="mt-1 text-sm text-slate-500">Заглушка. </p>
-      </div>
+      <HabitsTile />
       <div class="rounded-2xl bg-surface p-5 shadow-sm">
         <h2 class="font-semibold text-slate-800">Развлечения</h2>
         <p class="mt-1 text-sm text-slate-500">Заглушка. </p>

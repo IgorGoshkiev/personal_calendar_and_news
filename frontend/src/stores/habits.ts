@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { HabitRead, HabitCreate, HabitToggleResult } from '@/types/api'
+import type { HabitRead, HabitCreate, HabitToggleResult, HabitUpdate } from '@/types/api'
 import { api } from '@/api/client'
 
 export const useHabitsStore = defineStore('habits', () => {
@@ -36,5 +36,20 @@ export const useHabitsStore = defineStore('habits', () => {
     return result
   }
 
-  return { habits, loading, error, fetchHabits, createHabit, toggleHabit }
+  async function updateHabit(id: string, payload: HabitUpdate) {
+    const updated = await api.patch<HabitRead>(`/habits/${id}`, payload)
+    const idx = habits.value.findIndex((h) => h.id === id)
+    if (idx !== -1) habits.value[idx] = updated
+    return updated
+  }
+
+  async function deleteHabit(id: string) {
+    await api.delete(`/habits/${id}`)
+    habits.value = habits.value.filter((h) => h.id !== id)
+  }
+
+  return {
+    habits, loading, error,
+    fetchHabits, createHabit, toggleHabit, updateHabit, deleteHabit,
+  }
 })
