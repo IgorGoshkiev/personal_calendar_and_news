@@ -1,12 +1,23 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { HabitRead, HabitCreate, HabitToggleResult, HabitUpdate } from '@/types/api'
+import type {
+  HabitRead,
+  HabitCreate,
+  HabitToggleResult,
+  HabitUpdate,
+  HabitWithHistory,
+} from '@/types/api'
 import { api } from '@/api/client'
 
 export const useHabitsStore = defineStore('habits', () => {
   const habits = ref<HabitRead[]>([])
   const loading = ref(false)
   const error = ref<string | null>(null)
+
+  // история за период (для HabitHistoryView)
+  const history = ref<HabitWithHistory[]>([])
+  const historyLoading = ref(false)
+  const historyError = ref<string | null>(null)
 
   async function fetchHabits(date?: string) {
     loading.value = true
@@ -48,8 +59,23 @@ export const useHabitsStore = defineStore('habits', () => {
     habits.value = habits.value.filter((h) => h.id !== id)
   }
 
+  async function fetchHistory(dateFrom: string, dateTo: string) {
+    historyLoading.value = true
+    historyError.value = null
+    try {
+      const q = `?date_from=${dateFrom}&date_to=${dateTo}`
+      history.value = await api.get<HabitWithHistory[]>(`/habits/history${q}`)
+    } catch (e) {
+      historyError.value = e instanceof Error ? e.message : 'Ошибка загрузки истории'
+    } finally {
+      historyLoading.value = false
+    }
+  }
+
   return {
     habits, loading, error,
+    history, historyLoading, historyError,
     fetchHabits, createHabit, toggleHabit, updateHabit, deleteHabit,
+    fetchHistory,
   }
 })
