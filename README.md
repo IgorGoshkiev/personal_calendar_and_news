@@ -230,13 +230,13 @@ TTL 15 минут (`NEWS_CACHE_TTL_SECONDS`). Ключ — `(query, limit)`.
 
 | Экран | Скриншот |
 |-------|----------|
-| Дашборд (широкий) | https://docs/screenshots/01-dashboard-wide.png |
-| Дашборд (узкий) | https://docs/screenshots/02-dashboard-narrow.png |
-| Профиль | https://docs/screenshots/03-profile.png |
-| Календарь (модалка) | https://docs/screenshots/04-calendar-modal.png |
-| История привычки | https://docs/screenshots/05-habits-history.png |
-| Развлечения (Таро) | https://docs/screenshots/06-tarot.png |
-| Новости | https://docs/screenshots/07-news.png |
+| Дашборд (широкий) | docs/screenshots/01-dashboard-wide.png |
+| Дашборд (узкий) | docs/screenshots/02-dashboard-narrow.png |
+| Профиль | docs/screenshots/03-profile.png |
+| Календарь (модалка) | docs/screenshots/04-calendar-modal.png |
+| История привычки | docs/screenshots/05-habits-history.png |
+| Развлечения (Таро) | docs/screenshots/06-tarot.png |
+| Новости | docs/screenshots/07-news.png |
 
 ## Известные ограничения
 
